@@ -1,0 +1,9 @@
+McDarg is released under the MIT License, see LICENSE. It builds on the work of
+others, which its installer brings along: libraries and the .NET runtime. The
+folder third-party-licenses holds the license of each and, where there are any,
+the notices that go with it. The README.md file of each source there says where
+it comes from and which version McDarg uses.
+
+The guide and the reference, docs/guide.html and docs/reference.html, hold the
+fonts Noto Sans and Noto Sans Mono. Their license, the SIL Open Font License
+1.1, stands in the pages themselves.

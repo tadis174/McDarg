@@ -1,0 +1,38 @@
+name: Report a fault
+description: Something in McDarg does not work as the guide or the reference says.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        McDarg is an experiment, and an answer is not promised.
+
+        Please report faults only: what you did, what happened and what you expected. Please do not put code, patches or finished solutions into a report, and do not link to them. They are not taken over. To change McDarg, use your own copy, as the MIT License allows.
+
+        This report is public. Leave out what is private, above all in lines from the log.
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      description: The version is in the name of the installer and on the status page of the web view.
+      placeholder: McDarg 1 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: What you did
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: Quote an error message exactly.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

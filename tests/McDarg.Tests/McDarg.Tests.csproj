@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>McDarg.Tests</RootNamespace>
+    <!-- Every run of dotnet test writes a short report into the folder TestResults of the folder it
+         runs from, a new file named after the user, the machine and the run's UTC time, which
+         names each failed test. The console names a failed test only where it fails and ends with
+         the counts, so output cut to its last lines would lose the name. -->
+    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --report-xunit-markdown</TestingPlatformCommandLineArguments>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="ModelContextProtocol.Core" Version="2.4.0" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <!-- The tests start the built program rather than calling its code, so the reference only makes
+       sure the program is built first, and its output folder reaches the tests as metadata. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\McDarg\McDarg.csproj" ReferenceOutputAssembly="false" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ProgramFolder</_Parameter1>
+      <_Parameter2>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..\src\McDarg\bin\$(Configuration)\$(TargetFramework)'))</_Parameter2>
+    </AssemblyAttribute>
+    <!-- The tests compare what the server offers with the documents it is built from. -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepositoryFolder</_Parameter1>
+      <_Parameter2>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..'))</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

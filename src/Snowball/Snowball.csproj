@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Snowball's English and German stemmers, from Snowball's C# library libstemmer_csharp,
+       built into the library Snowball.dll as Snowball's README describes. Every file but this one
+       stands as Snowball delivers it; third-party-licenses/snowball-README.md says where the files
+       come from and how to take a newer release. -->
+  <PropertyGroup>
+    <AssemblyName>Snowball</AssemblyName>
+    <RootNamespace>Snowball</RootNamespace>
+    <!-- The files are compiled as delivered: they use no nullable annotations and no implicit
+         usings, and AssemblyInfo.cs names the assembly and its version itself. -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# The license files of the .NET runtimes keep the CRLF line ends their packages carry, so that
+# they stay byte for byte as the packs carry them.
+third-party-licenses/dotnet-* -text

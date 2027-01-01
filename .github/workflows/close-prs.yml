@@ -1,0 +1,20 @@
+name: Close pull requests
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close with a comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr close "$PR_URL" --comment "Thank you for your interest in McDarg. It is an experiment and takes no pull requests. Please do not send the change as a report either. To change McDarg, use your own copy, as the MIT License allows. See [Contributing](https://github.com/$REPO/blob/main/.github/CONTRIBUTING.md)."

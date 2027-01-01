@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mcdarg",
+  "version": "1",
+  "description": "The workflows and rules of McDarg, a knowledge store that models keep for their user, as skills for clients that offer no MCP prompt as a command or do not read a server's instructions up front.",
+  "author": { "name": "Tadis" },
+  "license": "MIT",
+  "keywords": ["knowledge base", "mcp", "skills"]
+}

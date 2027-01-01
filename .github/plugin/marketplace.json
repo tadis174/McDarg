@@ -1,0 +1,12 @@
+{
+  "name": "mcdarg",
+  "owner": { "name": "Tadis" },
+  "plugins": [
+    {
+      "name": "mcdarg",
+      "source": "./package",
+      "description": "The workflows and rules of McDarg as skills.",
+      "version": "1"
+    }
+  ]
+}

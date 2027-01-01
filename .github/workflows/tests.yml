@@ -1,0 +1,40 @@
+name: End-to-end tests on Windows, Linux and macOS
+
+# Runs the tests on GitHub's hosted runners. Windows runs beside Linux and macOS as the control: a
+# test that fails on all three fails for another reason than the system.
+on:
+  push:
+    branches: [cross-platform]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install the .NET 10 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build
+        run: dotnet build
+
+      - name: Run the tests
+        id: tests
+        run: dotnet test --no-build
+
+      - name: Show the report
+        if: failure() && steps.tests.outcome == 'failure' && hashFiles('TestResults/*.md') != ''
+        shell: bash
+        run: cat TestResults/*.md >> "$GITHUB_STEP_SUMMARY"
